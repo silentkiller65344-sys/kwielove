@@ -1,0 +1,20 @@
+# render.yaml — Deploy to Render.com
+# 1. Push this repo to GitHub
+# 2. Go to https://render.com → New → Web Service → connect your repo
+# 3. Render auto-detects this file
+# 4. Add DISCORD_BOT_TOKEN in Render → Environment tab
+
+services:
+  - type: worker
+    name: autochat-discord-bot
+    runtime: python
+    buildCommand: pip install -r requirements.txt && python generator.py
+    startCommand: python main.py
+    envVars:
+      - key: DISCORD_BOT_TOKEN
+        sync: false          # will be entered in the Render dashboard
+      - key: KEEP_ALIVE
+        value: "true"
+      - key: DEBUG_MODE
+        value: "false"
+    plan: free
